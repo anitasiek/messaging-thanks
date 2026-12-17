@@ -55,7 +55,8 @@ src="https://www.facebook.com/tr?id=319959408553114&ev=PageView&noscript=1"/></n
   h2.big{font-weight:800;text-transform:uppercase;font-size:clamp(28px,4vw,46px);line-height:1;letter-spacing:-.02em;margin:18px 0 14px}
   h2.big .serif{text-transform:none}
   .lead{max-width:700px;margin:0 auto 32px;font-size:18px}
-  .cal{background:#fff;min-width:320px;height:720px;border-radius:6px;overflow:hidden}
+  .cal{background:#fff;min-width:320px;height:720px;border-radius:6px;overflow:hidden;min-height:600px}
+  .cal iframe{height:100%!important}
   .fallback{margin-top:18px;font-size:15px}
   .fallback a{color:var(--maroon);font-weight:700}
   .cover{padding:72px 0 8px;background:var(--cream)}
@@ -222,6 +223,12 @@ src="https://www.facebook.com/tr?id=319959408553114&ev=PageView&noscript=1"/></n
     if(e.origin==='https://calendly.com' && e.data && e.data.event==='calendly.event_scheduled'){
       if(typeof fbq==='function') fbq('track','Schedule');
     }
+  });
+  /* Auto-fit the Calendly box to its content so visitors never have to scroll inside it */
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://calendly.com'||!e.data||e.data.event!=='calendly.page_height')return;
+    var h=parseInt(e.data.payload&&e.data.payload.height,10);if(!h||h<300)return;
+    document.getElementById('calendly').style.height=(h+10)+'px';
   });
 </script>
 </body>
